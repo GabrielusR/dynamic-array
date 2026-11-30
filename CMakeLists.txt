@@ -12,4 +12,4 @@ file(GLOB source_files "${source_dir}/*.cpp")
 
 add_executable(dynamic-array ${source_files} ${include_files})
 
-target_include_directories(dynamic-array PUBLIC ${include_dir})
+target_include_directories(dynamic-array PRIVATE ${include_dir})

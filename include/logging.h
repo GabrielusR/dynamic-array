@@ -19,7 +19,7 @@ std::ostream & operator <<(std::ostream &err, const ErrObj& obj) {
 	return err; 
 }
 
-#define LOG(stream, msg) stream << "[LOG]: " << msg << "\n" 
+#define LOG(stream, msg) stream << "[LOG]: " << msg << "\n"
 
 #define ERR(obj) std::cerr << "[ERR]: " << obj << "\n" 
 

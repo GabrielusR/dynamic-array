@@ -1,5 +1,7 @@
 #pragma once
 
+#include <iostream>
+#include <cstring>
 #include <stdexcept>
 #include <cstddef>
 #include <cmath>
@@ -45,9 +47,6 @@ private:
 	void resize();
 };
 
-#include <iostream>
-#include <cstring>
-
 template<typename T>
 DynamicArray<T>::DynamicArray() 
 	: m_size(0), m_capacity(BUFF_SIZE) { 
@@ -90,7 +89,6 @@ DynamicArray<T>& DynamicArray<T>::operator=(const DynamicArray & another) {
 	delete [] m_buffer;
 	
 	m_buffer = new T[another.m_capacity];
-	
 	memcpy(m_buffer, another.m_buffer, another.m_size*sizeof(T));
 	
 	m_size = { another.m_size };
@@ -121,10 +119,12 @@ DynamicArray<T> & DynamicArray<T>::operator=(DynamicArray && another) noexcept {
 	if(this != &another) {
 		
 		//change ownership ("steal")
+		delete [] m_buffer;
+		
+		m_buffer = { another.m_buffer };
+		
 		m_size = { another.m_size };
 		m_capacity = { another.m_capacity };
-		delete [] m_buffer;
-		m_buffer = { another.m_buffer };
 		
 		//create hollow object
 		another.m_size = {};
